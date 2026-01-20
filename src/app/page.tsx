@@ -69,19 +69,26 @@ const todoDataArray=[
 
 
 
+
 export default function Home() {
   const [todoData, setTodoData] = useState(todoDataArray);
+  const handleAddTodo=(id:number,title:string,description:string,category:string)=>{
+    const newTodo={id,title,description,category}
+    setTodoData([...todoData , newTodo])
+  }
+
+  // handle delete 
   const handelDeleteTodo=(id:number)=>{
     console.log("app id", id)
     const updatedTodoData=todoData.filter((todo)=>todo.id !==id)
     setTodoData(updatedTodoData)
-
   }
+
   return (
    <section>
     <Navbar/>
-    <AddTodo/>
-    <Todos todoData={todoData} handelDeleteTodo={handelDeleteTodo}/>
+    <AddTodo handleAddTodo={handleAddTodo}/>
+    <Todos todoData={todoData} handelDeleteTodo={handelDeleteTodo} />
     
    </section>
   );
